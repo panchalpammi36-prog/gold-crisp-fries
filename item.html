@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Item Details — Gold &amp; Crisp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader__card glass-card">
+      <div class="preloader__brand">GOOD <span>MOOD</span></div>
+      <div class="preloader__track">
+        <div id="preloader-bar" class="preloader__fill"></div>
+      </div>
+      <p id="preloader-text" class="preloader__text">Loading background animation... 0%</p>
+    </div>
+  </div>
+
+  <!-- Full-Screen Fixed Background Scroll Animation -->
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="frame-canvas"></canvas>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- Floating Frame HUD -->
+  <div class="frame-hud glass-pill" aria-hidden="true">
+    <span class="frame-hud__dot"></span>
+    <span id="frame-counter">FRAME 001 / 165</span>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top Glass Header -->
+    <header class="topbar glass-card">
+      <a href="index.html" class="back-pill glass-pill">
+        <span class="float-item">&larr;</span>
+        <span>Back to Menu</span>
+      </a>
+
+      <a href="index.html" class="brand">
+        <span class="brand__icon float-item">🍟</span>
+        <span>GOLD <strong>CRISP</strong></span>
+      </a>
+
+      <button id="cart-pill" class="cart-pill" type="button">
+        <span class="float-item float-delay-2">🛍️</span>
+        <span id="cart-count">0</span>
+      </button>
+    </header>
+
+    <!-- Full Item Detail Glass Card -->
+    <main class="detail-main">
+      <section class="detail-hero glass-card" aria-labelledby="detail-title">
+        <div class="detail-visual-col">
+          <div id="detail-visual" class="detail-visual float-item"></div>
+        </div>
+
+        <div class="detail-info-col">
+          <div class="detail-badges">
+            <span id="detail-badge" class="badge badge--gold">Popular</span>
+            <span id="detail-prep" class="meta-chip">⏱ 10-12 min</span>
+            <span id="detail-cal" class="meta-chip">🔥 380 kcal</span>
+          </div>
+
+          <h1 id="detail-title" class="detail-title">Loading...</h1>
+
+          <div class="detail-rating-row">
+            <span id="detail-rating" class="custom-rating">★ 4.9 <span>(310 reviews)</span></span>
+            <span id="detail-unit-price" class="custom-price">$ 4.49</span>
+          </div>
+
+          <p id="detail-full-desc" class="detail-full-desc"></p>
+
+          <div id="detail-highlights" class="detail-highlights"></div>
+
+          <div class="customize-group">
+            <h3>Customize Your Order</h3>
+            <div class="size-row">
+              <span class="row-label">Size</span>
+              <div class="size-pills" role="group" aria-label="Select size">
+                <button class="size-pill is-active" data-size-add="0" type="button">Regular</button>
+                <button class="size-pill" data-size-add="1.5" type="button">Large</button>
+                <button class="size-pill" data-size-add="2.5" type="button">X Large</button>
+              </div>
+            </div>
+
+            <div id="detail-addons"></div>
+          </div>
+
+          <div class="customize-footer">
+            <div class="qty-stepper glass-input">
+              <button id="qty-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+              <span id="qty-value">1</span>
+              <button id="qty-plus" type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button id="add-to-cart-btn" class="btn-amber btn-amber--wide" type="button">
+              <span>Add to Cart</span>
+              <strong id="detail-total">$ 4.49</strong>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Like This / Other Dishes -->
+      <section class="section-block" aria-labelledby="like-this-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">YOU MIGHT ALSO LOVE</span>
+            <h2 id="like-this-heading" class="section-title">More Like This</h2>
+          </div>
+          <a href="index.html#popular" class="link-btn">All Menu &rarr;</a>
+        </div>
+
+        <div id="related-grid" class="menu-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Floating Glass Dock -->
+  <nav class="bottom-dock glass-card" aria-label="Quick navigation">
+    <a href="index.html#home" class="dock-item">
+      <span class="float-item">🏠</span>
+      <small>Home</small>
+    </a>
+    <a href="index.html#popular" class="dock-item is-active">
+      <span class="float-item float-delay-1">🍟</span>
+      <small>Menu</small>
+    </a>
+    <button id="dock-cart-btn" class="dock-item" type="button">
+      <span class="float-item float-delay-2">🛍️</span>
+      <small>Cart</small>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="toast glass-card" role="status" aria-live="polite"></div>
+
+  <script src="menu-data.js"></script>
+  <script src="item.js"></script>
+</body>
+</html>

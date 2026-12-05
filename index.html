@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Food, Good Mood — Gold &amp; Crisp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader__card glass-card">
+      <div class="preloader__brand">GOOD <span>MOOD</span></div>
+      <div class="preloader__track">
+        <div id="preloader-bar" class="preloader__fill"></div>
+      </div>
+      <p id="preloader-text" class="preloader__text">Preparing animation... 0%</p>
+    </div>
+  </div>
+
+  <!-- Full-Screen Fixed Background Scroll Animation -->
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="frame-canvas"></canvas>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- Floating Frame HUD -->
+  <div class="frame-hud glass-pill" aria-hidden="true">
+    <span class="frame-hud__dot"></span>
+    <span id="frame-counter">FRAME 001 / 165</span>
+  </div>
+
+  <!-- Foreground Glassmorphic Website -->
+  <div class="page-shell">
+    <!-- Top Glass Header -->
+    <header class="topbar glass-card">
+      <a href="#home" class="brand">
+        <span class="brand__icon float-item">🍟</span>
+        <span>GOLD <strong>CRISP</strong></span>
+      </a>
+
+      <div class="search-box glass-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search fries, burgers, coffee, cola..."
+          aria-label="Search food items"
+        />
+      </div>
+
+      <div class="topbar__actions">
+        <a href="#customize" class="icon-btn glass-pill float-item float-delay-1" aria-label="Customize order">
+          <span>⚙️</span>
+        </a>
+        <button id="cart-pill" class="cart-pill" type="button">
+          <span class="float-item float-delay-2">🛍️</span>
+          <span id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-content">
+        <p class="greeting">Hi, Food Lover 👋</p>
+        <h1 class="hero-title">
+          Good Food<br />
+          <span>Good Mood!</span>
+        </h1>
+        <p class="hero-subtitle">
+          Scroll down to watch our crispy golden fries drop in full-screen slow motion right behind the menu.
+        </p>
+
+        <!-- Category Pills -->
+        <div class="category-row" role="tablist" aria-label="Food categories">
+          <button class="cat-pill is-active" data-category="all" type="button">
+            <span class="cat-pill__emoji float-item">✨</span>
+            <span>All</span>
+          </button>
+          <button class="cat-pill" data-category="fries" type="button">
+            <span class="cat-pill__emoji float-item float-delay-1">🍟</span>
+            <span>Fries</span>
+          </button>
+          <button class="cat-pill" data-category="burger" type="button">
+            <span class="cat-pill__emoji float-item float-delay-2">🍔</span>
+            <span>Burgers</span>
+          </button>
+          <button class="cat-pill" data-category="drink" type="button">
+            <span class="cat-pill__emoji float-item float-delay-3">🥤</span>
+            <span>Drinks</span>
+          </button>
+          <button class="cat-pill" data-category="coffee" type="button">
+            <span class="cat-pill__emoji float-item float-delay-1">☕</span>
+            <span>Coffee</span>
+          </button>
+        </div>
+
+        <!-- Limited Time Offer Glass Banner -->
+        <div class="promo-banner glass-card">
+          <div class="promo-banner__copy">
+            <span class="promo-tag">🔥 Limited Time Offer</span>
+            <h2>Golden Fries <span>Combo</span></h2>
+            <p>Double-fried russets, signature burger &amp; chilled cola.</p>
+            <div class="promo-actions">
+              <a href="#customize" class="btn-amber">Order Now</a>
+              <div class="discount-badge float-item float-delay-2">
+                <strong>20%</strong>
+                <span>OFF</span>
+              </div>
+            </div>
+          </div>
+          <div class="promo-banner__visual">
+            <div class="promo-glow"></div>
+            <span class="promo-emoji float-item" aria-hidden="true">🍟</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll to animate background</span>
+        <div class="scroll-hint__bar"></div>
+      </div>
+    </section>
+
+    <!-- Popular Now Section -->
+    <section id="popular" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">FRESH FROM THE FRYER</span>
+          <h2 class="section-title">Popular Now</h2>
+        </div>
+        <button id="reset-filter" class="link-btn" type="button">View All</button>
+      </div>
+
+      <div id="menu-grid" class="menu-grid">
+        <article class="food-card glass-card" data-id="classic-golden-fries" data-category="fries" data-name="Classic Golden Fries" data-price="4.49">
+          <div class="food-card__top">
+            <span class="badge badge--gold">Best Seller</span>
+            <button class="fav-btn" type="button" aria-label="Favorite Classic Golden Fries">♡</button>
+          </div>
+          <div class="food-card__art float-item">🍟</div>
+          <h3>Classic Golden Fries</h3>
+          <p class="food-card__desc">Crisp Idaho russets tossed in fine-flake sea salt.</p>
+          <div class="food-card__meta">
+            <span>★ 4.9 (310)</span>
+          </div>
+          <div class="food-card__bottom">
+            <span class="price">$ 4.49</span>
+            <a href="item.html?id=classic-golden-fries" class="add-circle add-circle--link" aria-label="View Classic Golden Fries details">+</a>
+          </div>
+        </article>
+
+        <article class="food-card glass-card" data-id="spicy-peri-peri-fries" data-category="fries" data-name="Spicy Peri-Peri Fries" data-price="5.49">
+          <div class="food-card__top">
+            <span class="badge badge--red">Spicy</span>
+            <button class="fav-btn is-liked" type="button" aria-label="Favorite Spicy Peri-Peri Fries">♥</button>
+          </div>
+          <div class="food-card__art float-item float-delay-1">🌶️</div>
+          <h3>Spicy Peri-Peri Fries</h3>
+          <p class="food-card__desc">Smoky bird's eye chili, garlic &amp; citrus zest dust.</p>
+          <div class="food-card__meta">
+            <span>★ 4.8 (240)</span>
+          </div>
+          <div class="food-card__bottom">
+            <span class="price">$ 5.49</span>
+            <a href="item.html?id=spicy-peri-peri-fries" class="add-circle add-circle--link" aria-label="View Spicy Peri-Peri Fries details">+</a>
+          </div>
+        </article>
+
+        <article class="food-card glass-card" data-id="truffle-parm-fries" data-category="fries" data-name="Truffle Parm Fries" data-price="6.49">
+          <div class="food-card__top">
+            <span class="badge badge--gold">Chef's Pick</span>
+            <button class="fav-btn" type="button" aria-label="Favorite Truffle Parm Fries">♡</button>
+          </div>
+          <div class="food-card__art float-item float-delay-2">🧀</div>
+          <h3>Truffle Parm Fries</h3>
+          <p class="food-card__desc">White truffle oil, aged parmesan &amp; cracked pepper.</p>
+          <div class="food-card__meta">
+            <span>★ 4.9 (185)</span>
+          </div>
+          <div class="food-card__bottom">
+            <span class="price">$ 6.49</span>
+            <a href="item.html?id=truffle-parm-fries" class="add-circle add-circle--link" aria-label="View Truffle Parm Fries details">+</a>
+          </div>
+        </article>
+
+        <!-- New items from 'item in menu' folder -->
+        <article class="food-card glass-card" data-id="classic-smash-hamburger" data-category="burger" data-name="Classic Smash Hamburger" data-price="7.49">
+          <div class="food-card__top">
+            <span class="badge badge--amber">Popular</span>
+            <button class="fav-btn is-liked" type="button" aria-label="Favorite Classic Smash Hamburger">♥</button>
+          </div>
+          <div class="food-card__media float-item float-delay-1">
+            <img src="item in menu/Hamburger.jfif" alt="Classic Smash Hamburger" loading="lazy" />
+          </div>
+          <h3>Classic Smash Hamburger</h3>
+          <p class="food-card__desc">Melted cheddar, crisp lettuce, ripe tomato &amp; toasted sesame bun.</p>
+          <div class="food-card__meta">
+            <span>★ 4.9 (280)</span>
+          </div>
+          <div class="food-card__bottom">
+            <span class="price">$ 7.49</span>
+            <a href="item.html?id=classic-smash-hamburger" class="add-circle add-circle--link" aria-label="View Classic Smash Hamburger details">+</a>
+          </div>
+        </article>
+
+        <article class="food-card glass-card" data-id="ice-cold-sparkling-cola" data-category="drink" data-name="Ice-Cold Sparkling Cola" data-price="2.99">
+          <div class="food-card__top">
+            <span class="badge badge--gold">Chilled</span>
+            <button class="fav-btn" type="button" aria-label="Favorite Ice-Cold Sparkling Cola">♡</button>
+          </div>
+          <div class="food-card__media float-item float-delay-2">
+            <img src="item in menu/download (9).jfif" alt="Ice-Cold Sparkling Cola" loading="lazy" />
+          </div>
+          <h3>Ice-Cold Sparkling Cola</h3>
+          <p class="food-card__desc">Crisp fizzy cola poured over crystal-clear ice cubes.</p>
+          <div class="food-card__meta">
+            <span>★ 4.8 (195)</span>
+          </div>
+          <div class="food-card__bottom">
+            <span class="price">$ 2.99</span>
+            <a href="item.html?id=ice-cold-sparkling-cola" class="add-circle add-circle--link" aria-label="View Ice-Cold Sparkling Cola details">+</a>
+          </div>
+        </article>
+
+        <article class="food-card glass-card" data-id="artisan-hot-cappuccino" data-category="coffee" data-name="Artisan Hot Cappuccino" data-price="4.29">
+          <div class="food-card__top">
+            <span class="badge badge--amber">Fresh Brew</span>
+            <button class="fav-btn" type="button" aria-label="Favorite Artisan Hot Cappuccino">♡</button>
+          </div>
+          <div class="food-card__media float-item float-delay-3">
+            <img src="item in menu/Cappuccino.jfif" alt="Artisan Hot Cappuccino" loading="lazy" />
+          </div>
+          <h3>Artisan Hot Cappuccino</h3>
+          <p class="food-card__desc">Velvety micro-foam espresso roasted from dark Arabica beans.</p>
+          <div class="food-card__meta">
+            <span>★ 4.9 (160)</span>
+          </div>
+          <div class="food-card__bottom">
+            <span class="price">$ 4.29</span>
+            <a href="item.html?id=artisan-hot-cappuccino" class="add-circle add-circle--link" aria-label="View Artisan Hot Cappuccino details">+</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Customize Panel (inspired by the second screen in the Glassmorphism Kit) -->
+    <section id="customize" class="section-block">
+      <div class="customize-card glass-card">
+        <div class="customize-header">
+          <div>
+            <span id="custom-badge" class="badge badge--red">Hot &amp; Crispy</span>
+            <h2 id="custom-title">Spicy Peri-Peri Fries</h2>
+            <p class="custom-rating">★ 4.8 <span>(120 reviews)</span></p>
+          </div>
+          <div id="custom-unit-price" class="custom-price">$ 5.49</div>
+        </div>
+
+        <p id="custom-desc" class="custom-desc">
+          Double-fried golden russets tossed mid-air with smoky peri-peri spice and fine sea salt.
+        </p>
+
+        <div class="customize-group">
+          <h3>Customize</h3>
+          <div class="size-row">
+            <span class="row-label">Size</span>
+            <div class="size-pills" role="group" aria-label="Select size">
+              <button class="size-pill is-active" data-size-add="0" type="button">Regular</button>
+              <button class="size-pill" data-size-add="1.5" type="button">Large</button>
+              <button class="size-pill" data-size-add="2.5" type="button">X Large</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>Extra Flake Sea Salt</span>
+            <input type="checkbox" class="addon-toggle" data-addon-price="0" checked />
+            <span class="switch"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Melted Cheddar Dip (+$1.00)</span>
+            <input type="checkbox" class="addon-toggle" data-addon-price="1.0" />
+            <span class="switch"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Crispy Jalapeños (+$0.75)</span>
+            <input type="checkbox" class="addon-toggle" data-addon-price="0.75" checked />
+            <span class="switch"></span>
+          </label>
+        </div>
+
+        <div class="customize-footer">
+          <div class="qty-stepper glass-input">
+            <button id="qty-minus" type="button" aria-label="Decrease quantity">&minus;</button>
+            <span id="qty-value">1</span>
+            <button id="qty-plus" type="button" aria-label="Increase quantity">+</button>
+          </div>
+          <button id="add-to-cart-btn" class="btn-amber btn-amber--wide" type="button">
+            <span>Add to Cart</span>
+            <strong id="custom-total">$ 6.24</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Glass Dock -->
+    <nav class="bottom-dock glass-card" aria-label="Quick navigation">
+      <a href="#home" class="dock-item is-active">
+        <span class="float-item">🏠</span>
+        <small>Home</small>
+      </a>
+      <a href="#popular" class="dock-item">
+        <span class="float-item float-delay-1">🍟</span>
+        <small>Menu</small>
+      </a>
+      <a href="#customize" class="dock-item">
+        <span class="float-item float-delay-2">⚙️</span>
+        <small>Customize</small>
+      </a>
+      <button id="dock-cart-btn" class="dock-item" type="button">
+        <span class="float-item float-delay-3">🛍️</span>
+        <small>Cart</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast glass-card" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
